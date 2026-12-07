@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ecotonics Print Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex flex-col items-center justify-center px-6 py-12">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <img src="/images/logo.png" alt="Logo" class="h-16 mx-auto object-contain mb-6" />
+        <h1 class="text-3xl font-bold text-slate-800">Print Center</h1>
+        <p class="text-slate-500 mt-2">Choose a document to fill in and print</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+
+        <!-- Receipt / Payment Voucher -->
+        <a href="voucher.html" class="group bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-[#2899D0] hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+            <div class="w-14 h-14 rounded-xl bg-[#2899D0]/10 text-[#2899D0] flex items-center justify-center mb-6 group-hover:bg-[#2899D0] group-hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185zM9.75 9h.008v.008H9.75V9zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 4.5h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+            </div>
+            <h2 class="text-xl font-semibold text-slate-800">Receipt Printing</h2>
+            <p class="text-sm text-slate-500 mt-2">Create and print a payment voucher.</p>
+            <span class="inline-flex items-center gap-1 text-sm font-medium text-[#2899D0] mt-6">
+                Open
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </span>
+        </a>
+
+        <!-- Customer Details -->
+        <a href="customer-details.html" class="group bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-[#2899D0] hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+            <div class="w-14 h-14 rounded-xl bg-[#2899D0]/10 text-[#2899D0] flex items-center justify-center mb-6 group-hover:bg-[#2899D0] group-hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+                </svg>
+            </div>
+            <h2 class="text-xl font-semibold text-slate-800">Customer Details Printing</h2>
+            <p class="text-sm text-slate-500 mt-2">Fill in and print solar customer details.</p>
+            <span class="inline-flex items-center gap-1 text-sm font-medium text-[#2899D0] mt-6">
+                Open
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-xs text-slate-400 mt-12">www.ecotonics.in</p>
+</body>
+</html>

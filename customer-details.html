@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar Customer Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: #fff !important; }
+            .sheet { box-shadow: none !important; margin: 0 !important; }
+        }
+        input, textarea { outline: none; }
+    </style>
+</head>
+<body class="bg-slate-200 py-6 print:py-0">
+    <!-- A4 sheet -->
+    <div class="sheet bg-white mx-auto w-[210mm] min-h-[297mm] shadow-xl flex flex-col px-12 py-10">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between border-b-2 border-[#2899D0] pb-4">
+            <img src="/images/logo.png" alt="Logo" class="h-14 object-contain" />
+            <div class="text-right">
+                <p id="date" class="text-sm font-semibold text-slate-800"></p>
+                <p id="day" class="text-xs text-slate-500"></p>
+            </div>
+        </header>
+
+        <!-- Title -->
+        <h2 class="text-center text-lg font-bold tracking-widest text-[#2899D0] mt-8 mb-6">SOLAR CUSTOMER DETAILS</h2>
+
+        <!-- Table -->
+        <table class="w-full border border-slate-300 text-sm">
+            <tbody>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        1. Customer Name
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" oninput="document.title=this.value||'Solar Customer Details'" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        2. Consumer Number
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        3. Contact Number
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        4. Email Address
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="email" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        5. Address
+                    </td>
+                    <td class="p-0 align-center">
+                        <textarea rows="3" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent resize-none" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        6. EB Section
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        7. Capacity
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        8. Connected Load
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        9. Structure Type
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        10. Inverter Brand
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        11. Panel Brand
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        12. Payment Method
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        13. Bank Details
+                    </td>
+                    <td class="p-0 align-center">
+                        <div class="flex items-center border-b border-slate-300">
+                            <span class="w-[32%] shrink-0 px-3 py-2 text-slate-500 border-r border-slate-300">Bank Name</span>
+                            <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                        </div>
+                        <div class="flex items-center border-b border-slate-300">
+                            <span class="w-[32%] shrink-0 px-3 py-2 text-slate-500 border-r border-slate-300">Bank Branch</span>
+                            <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                        </div>
+                        <div class="flex items-center border-b border-slate-300">
+                            <span class="w-[32%] shrink-0 px-3 py-2 text-slate-500 border-r border-slate-300">Account Number</span>
+                            <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-[32%] shrink-0 px-3 py-2 text-slate-500 border-r border-slate-300">IFSC Code</span>
+                            <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                        </div>
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        14. Supporting Document
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        15. Feasibility
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+                <tr class="border-b border-slate-300 last:border-b-0">
+                    <td class="w-[38%] bg-slate-50 px-3 py-2 font-medium text-slate-700 border-r border-slate-300 align-center">
+                        16. Amount Quoted
+                    </td>
+                    <td class="p-0 align-center">
+                        <input required type="text" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Footer -->
+        <footer class="mt-auto pt-10">
+            <div class="border-t-2 border-blue-600 pt-3 flex justify-between text-xs text-slate-600">
+                <p><span class="font-semibold">Number:</span> +91 7510 348 448</p>
+                <p><span class="font-semibold">Email:</span> info@ecotonics.in</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Download button -->
+    <div class="print:hidden mx-auto mt-5 flex justify-center">
+        <button onclick="window.print()" class="bg-[#2899D0] hover:bg-[#2899D0] text-white text-sm font-medium px-5 py-2 rounded-lg shadow">
+            Download PDF
+        </button>
+    </div>
+
+    <script>
+        const now = new Date();
+        date.textContent = now.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+        day.textContent = now.toLocaleDateString("en-GB", { weekday: "long" });
+    </script>
+</body>
+</html>
