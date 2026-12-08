@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quotation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: #fff !important; }
+            .sheet { box-shadow: none !important; margin: 0 !important; }
+            .page-break { break-after: page; }
+            ::placeholder { color: transparent !important; }
+        }
+        input, textarea { outline: none; }
+    </style>
+</head>
+<body class="bg-slate-200 py-6 print:py-0">
+
+    <!-- Page 1: Quotation -->
+    <div class="sheet page-break bg-white mx-auto w-[210mm] min-h-[297mm] shadow-xl flex flex-col px-12 py-10 mb-6 print:mb-0">
+
+        <!-- Top -->
+        <div class="flex justify-between items-start">
+            <h1 class="text-5xl font-extrabold tracking-tight text-slate-900">QUOTATION</h1>
+            <div class="text-right">
+                <input id="date" type="text" class="w-36 text-right font-bold text-slate-900 bg-transparent focus:bg-blue-50 print:focus:bg-transparent" />
+                <input type="text" value="QTN" placeholder="QTN number" class="block w-36 ml-auto text-right font-bold text-slate-900 bg-transparent focus:bg-blue-50 print:focus:bg-transparent" />
+            </div>
+        </div>
+
+        <!-- Parties -->
+        <div class="grid grid-cols-2 gap-10 mt-8 text-sm">
+            <div>
+                <p class="text-base font-bold text-slate-900">Ecotonic Automation Solutions</p>
+                <p class="text-slate-700">Dharmasala, Kannur</p>
+                <p class="font-bold text-slate-900">32GHMPP1654Q1ZM</p>
+                <p class="text-slate-700">+91 75103 48448</p>
+            </div>
+            <div>
+                <p class="text-slate-700">Presented to :</p>
+                <input type="text" placeholder="Customer name" class="w-full text-base font-bold text-slate-900 bg-transparent focus:bg-blue-50 print:focus:bg-transparent" oninput="document.title=this.value||'Quotation'" />
+                <textarea rows="3" placeholder="Address" class="w-full text-slate-700 bg-transparent focus:bg-blue-50 print:focus:bg-transparent resize-none" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+                <input type="text" placeholder="Phone" class="w-full text-slate-700 bg-transparent focus:bg-blue-50 print:focus:bg-transparent" />
+            </div>
+        </div>
+
+        <!-- Items -->
+        <table class="w-full border border-slate-300 text-sm mt-10">
+            <thead>
+                <tr class="bg-[#1B2A5C] text-white text-left">
+                    <th class="px-3 py-2 font-normal border-r border-slate-300">Item Name</th>
+                    <th class="px-3 py-2 font-normal border-r border-slate-300 w-28">Price</th>
+                    <th class="px-3 py-2 font-normal border-r border-slate-300 w-16">Quantity</th>
+                    <th class="px-3 py-2 font-normal w-32">Amount</th>
+                    <th class="print:hidden w-8"></th>
+                </tr>
+            </thead>
+            <tbody id="items"></tbody>
+        </table>
+
+        <button onclick="addRow()" class="print:hidden self-start mt-3 text-sm font-medium text-[#2899D0] hover:underline">+ Add item</button>
+
+        <!-- Totals -->
+        <table class="w-[45%] ml-auto border border-slate-300 text-sm mt-6">
+            <tbody>
+                <tr class="border-b border-slate-300">
+                    <td class="px-3 py-2 text-right">Taxable value</td>
+                    <td class="px-3 py-2 w-12 border-l border-slate-300"></td>
+                    <td id="taxable" class="px-3 py-2 text-right border-l border-slate-300 w-32"></td>
+                </tr>
+                <tr class="border-b border-slate-300">
+                    <td class="px-3 py-2 text-right">SGST</td>
+                    <td class="px-3 py-2 text-center border-l border-slate-300">9%</td>
+                    <td id="sgst" class="px-3 py-2 text-right border-l border-slate-300"></td>
+                </tr>
+                <tr class="border-b border-slate-300">
+                    <td class="px-3 py-2 text-right">CGST</td>
+                    <td class="px-3 py-2 text-center border-l border-slate-300">9%</td>
+                    <td id="cgst" class="px-3 py-2 text-right border-l border-slate-300"></td>
+                </tr>
+                <tr>
+                    <td class="px-3 py-3 text-right text-base font-bold">Grand Total</td>
+                    <td class="border-l border-slate-300"></td>
+                    <td id="grand" class="px-3 py-3 text-right font-bold border-l border-slate-300"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Notes & account -->
+        <div class="mt-auto pt-12 text-sm">
+            <ul class="list-disc list-inside text-xs text-slate-700 mb-8">
+                <li>T&amp;C Apply according to the company policies</li>
+            </ul>
+            <div class="font-bold text-slate-900 leading-5">
+                <p>Company Account Details</p>
+                <p>Ecotonic Automation Solutions</p>
+                <p>ACC NO: 390305140000106</p>
+                <p>IFSC: UBIN0539031</p>
+                <p>Union Bank Of India Thalassery main branch</p>
+            </div>
+            <p class="text-xs text-slate-700 mt-10">
+                We hereby confirm that the rates quoted herein constitute our best and most competitive commercial offer, commensurate with the superior quality of materials and professional services stipulated in this proposal.
+            </p>
+        </div>
+    </div>
+
+    <!-- Page 2: Terms & Conditions -->
+    <div class="sheet bg-white mx-auto w-[210mm] h-[297mm] shadow-xl flex flex-col px-16 py-10">
+        <img src="/images/logo.png" alt="Logo" class="h-16 object-contain self-start" />
+        <h2 class="text-4xl text-[#1B2A5C] mt-16 mb-10">Terms &amp; Conditions</h2>
+        <ul class="list-disc pl-5 space-y-4 text-[#1B2A5C] text-[15px] leading-snug">
+            <li>The Pricing is only valid till 10 days from proposal drafting date</li>
+            <li>Cables and cabling charges are not included in the quote</li>
+            <li>Additional accessories needed to the site may be included if needed, after informing the client</li>
+            <li>Additional accessories or services are not included in the quote</li>
+            <li>Quotation is only provided after selecting a plan</li>
+            <li>Quotation with model numbers and site plan’s will be charged</li>
+            <li>On boarding the project 80% Of total quote will be collected as advance</li>
+            <li>Advance once collected will not be returnable</li>
+            <li>Damages or errors after completion report generation will be considered as warranty claim</li>
+            <li>Warranty claims witch takes time from the side of manufacturer's will be informed and will not be covered under express service</li>
+            <li>Backup device will only be provided if mentioned in the warranty scheme</li>
+            <li>Express service is only applicable for paid AMC’S</li>
+        </ul>
+    </div>
+
+    <!-- Download button -->
+    <div class="print:hidden mx-auto mt-5 flex justify-center">
+        <button onclick="window.print()" class="bg-[#2899D0] hover:bg-[#2899D0] text-white text-sm font-medium px-5 py-2 rounded-lg shadow">
+            Download PDF
+        </button>
+    </div>
+
+    <script>
+        const inr = n => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const num = v => parseFloat(String(v).replace(/,/g, "")) || 0;
+
+        const now = new Date();
+        date.value = now.toLocaleDateString("en-GB");
+
+        function addRow() {
+            const tr = document.createElement("tr");
+            tr.className = "border-t border-slate-300";
+            tr.innerHTML = `
+                <td class="p-0 align-top border-r border-slate-300">
+                    <textarea rows="1" placeholder="Item name / description" class="w-full px-3 py-2 bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent resize-none" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+                </td>
+                <td class="p-0 align-top border-r border-slate-300">
+                    <input type="text" inputmode="decimal" class="price w-full px-3 py-2 text-right bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" oninput="calc()" />
+                </td>
+                <td class="p-0 align-top border-r border-slate-300">
+                    <input type="text" inputmode="numeric" value="1" class="qty w-full px-3 py-2 text-right bg-transparent text-slate-800 focus:bg-blue-50 print:focus:bg-transparent" oninput="calc()" />
+                </td>
+                <td class="amount px-3 py-2 text-right align-top text-slate-800"></td>
+                <td class="print:hidden text-center align-top">
+                    <button onclick="this.closest('tr').remove();calc()" class="text-slate-400 hover:text-red-500 py-2" title="Remove">✕</button>
+                </td>`;
+            items.appendChild(tr);
+            calc();
+        }
+
+        function calc() {
+            let total = 0;
+            items.querySelectorAll("tr").forEach(tr => {
+                const amt = num(tr.querySelector(".price").value) * num(tr.querySelector(".qty").value);
+                tr.querySelector(".amount").textContent = amt ? inr(amt) : "";
+                total += amt;
+            });
+            const tax = total * 0.09;
+            taxable.textContent = inr(total);
+            sgst.textContent = inr(tax);
+            cgst.textContent = inr(tax);
+            grand.textContent = inr(total + tax * 2);
+        }
+
+        addRow();
+    </script>
+</body>
+</html>
